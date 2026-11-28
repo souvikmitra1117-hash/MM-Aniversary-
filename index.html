@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Anniversary — Mousomi Mitra &amp; Mintu Mitra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ivory: #FAF6F0;
+      --cream: #F2EADF;
+      --pearl: rgba(255, 252, 247, 0.9);
+      --burgundy: #6A2C37;
+      --burgundy-deep: #4A1C24;
+      --gold: #B58B47;
+      --gold-soft: #DFC392;
+      --sage: #516859;
+      --ink: #292220;
+      --muted: #605550;
+      --border: rgba(181, 139, 71, 0.28);
+      --shadow-lg: 0 24px 56px rgba(58, 34, 27, 0.09);
+      --shadow-sm: 0 10px 28px rgba(58, 34, 27, 0.06);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --scale: 1;
+    }
+
+    body.large-print { --scale: 1.15; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--scale));
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--ivory);
+      color: var(--ink);
+      line-height: 1.72;
+      overflow-x: hidden;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(181, 139, 71, 0.1) 0%, transparent 44%),
+        radial-gradient(circle at 88% 84%, rgba(106, 44, 55, 0.08) 0%, transparent 44%);
+    }
+
+    /* Ambient Canvas */
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Click Micro-Sparkles */
+    .spark {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 1rem;
+      animation: sparkBurst 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes sparkBurst {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5) rotate(0deg); }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.25) rotate(var(--rot));
+      }
+    }
+
+    /* ================= START PAGE PIN GATE (2111) ================= */
+    #pinGate {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background: linear-gradient(145deg, #FBF8F3 0%, #ECE1D1 100%);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.85s;
+    }
+    #pinGate.unlocked {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .pin-card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255, 253, 249, 0.94);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 2.3rem 1.8rem 2rem;
+      text-align: center;
+      box-shadow: 0 28px 68px rgba(74, 28, 36, 0.13);
+      animation: riseIn 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .pin-crest {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FAF2E4, #EAD6B5);
+      border: 1.5px solid var(--gold-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      animation: gentleBreathe 3.2s ease-in-out infinite;
+    }
+    @keyframes gentleBreathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .pin-kicker {
+      font-size: 0.74rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .pin-title {
+      font-family: var(--serif);
+      font-size: 1.95rem;
+      font-weight: 600;
+      color: var(--burgundy);
+      line-height: 1.18;
+      margin-bottom: 0.45rem;
+    }
+
+    .pin-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.4rem;
+    }
+
+    .pin-slots {
+      display: flex;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .pin-slot {
+      width: 52px;
+      height: 58px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(181, 139, 71, 0.42);
+      background: #FFFDF9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      transition: all 0.18s ease;
+    }
+    .pin-slot.filled {
+      border-color: var(--burgundy);
+      background: #FBF4EE;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(106, 44, 55, 0.12);
+    }
+    .pin-slot.success {
+      border-color: var(--sage);
+      background: #EEF5F0;
+      color: var(--sage);
+    }
+    .pin-slots.shake { animation: shakeX 0.42s ease; }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .pin-msg {
+      min-height: 1.4rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--burgundy);
+      margin-bottom: 1rem;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+      max-width: 280px;
+      margin: 0 auto 1rem;
+    }
+
+    .key-btn {
+      height: 54px;
+      border-radius: 14px;
+      border: 1px solid rgba(181, 139, 71, 0.28);
+      background: #F9F3EA;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 1.2rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    .key-btn:hover { background: #F0E4D2; border-color: var(--gold); transform: translateY(-1px); }
+    .key-btn:active { transform: scale(0.94); }
+    .key-btn.util { font-size: 0.84rem; font-weight: 500; color: var(--muted); background: transparent; }
+
+    .pin-note { font-size: 0.78rem; color: var(--muted); }
+
+    /* ================= MAIN EXPERIENCE ================= */
+    #mainContent {
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 0.9s ease 0.15s;
+    }
+    #mainContent.visible { opacity: 1; }
+
+    /* Top Sticky Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 246, 240, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+    .nav-brand {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--burgundy); }
+
+    .nav-controls { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .ctrl-pill {
+      border: 1px solid var(--border);
+      background: #FFFDF9;
+      color: var(--ink);
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.2s ease;
+    }
+    .ctrl-pill:hover { border-color: var(--gold); background: #F6EDE0; }
+    .ctrl-pill.active { background: var(--burgundy); color: #FFFDF9; border-color: var(--burgundy); }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 1.35rem; }
+    section { padding: 4.1rem 0; }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+    .sec-head { text-align: center; max-width: 650px; margin: 0 auto 2.6rem; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      letter-spacing: 2.6px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+    }
+    .sec-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-weight: 600;
+      color: var(--burgundy);
+      line-height: 1.15;
+      margin-bottom: 0.65rem;
+    }
+    .sec-desc { color: var(--muted); font-size: 0.98rem; }
+
+    /* ================= HERO SECTION ================= */
+    .hero { padding: 3.8rem 0 3.2rem; }
+    .hero-card {
+      position: relative;
+      background: var(--pearl);
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      padding: 3.4rem 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(181, 139, 71, 0.22);
+      border-radius: 22px;
+      pointer-events: none;
+    }
+
+    .rings-svg {
+      width: 92px;
+      height: 54px;
+      margin: 0 auto 1.1rem;
+      display: block;
+      animation: gentleBreathe 3.5s ease-in-out infinite;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.35rem 1.05rem;
+      border-radius: 999px;
+      background: #F6ECE0;
+      border: 1px solid var(--gold-soft);
+      color: var(--burgundy);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-names {
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 6vw, 4.35rem);
+      font-weight: 600;
+      color: var(--burgundy);
+      line-height: 1.12;
+      margin-bottom: 1rem;
+    }
+    .hero-names .amp { font-style: italic; color: var(--gold); font-weight: 500; margin: 0 0.25rem; }
+
+    .hero-quote {
+      max-width: 680px;
+      margin: 0 auto 2rem;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.22rem, 2.4vw, 1.55rem);
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .hero-actions { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--burgundy), var(--burgundy-deep));
+      color: #FFFDF9;
+      border: none;
+      padding: 0.9rem 1.75rem;
+      border-radius: 999px;
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(106, 44, 55, 0.22);
+      transition: all 0.22s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(106, 44, 55, 0.28); }
+    .btn-primary:active { transform: scale(0.97); }
+
+    .btn-secondary {
+      background: #FFFDF9;
+      color: var(--burgundy);
+      border: 1.5px solid var(--gold);
+      padding: 0.9rem 1.75rem;
+      border-radius: 999px;
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .btn-secondary:hover { background: #F6EDE0; transform: translateY(-2px); }
+    .btn-secondary:active { transform: scale(0.97); }
+
+    /* ================= WAX-SEAL LETTER ================= */
+    .letter-wrap { max-width: 780px; margin: 0 auto; }
+    .envelope-box {
+      background: linear-gradient(160deg, #FBF6EE, #EFE4D3);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 2.6rem 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .wax-seal-btn {
+      width: 96px;
+      height: 96px;
+      margin: 1rem auto 1.15rem;
+      border-radius: 50%;
+      border: 3px solid #D9B679;
+      background: radial-gradient(circle at 35% 30%, #8A3A48, #591F29);
+      color: #FCEFD9;
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 26px rgba(89, 31, 41, 0.32), inset 0 2px 6px rgba(255,255,255,0.25);
+      transition: transform 0.25s ease;
+      animation: gentleBreathe 2.8s ease-in-out infinite;
+    }
+    .wax-seal-btn:hover { transform: scale(1.08) rotate(-4deg); }
+
+    .letter-paper {
+      display: none;
+      background: #FFFDF9;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2.6rem 2.2rem;
+      box-shadow: var(--shadow-lg);
+      text-align: left;
+      animation: unfold 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .letter-paper.open { display: block; }
+    @keyframes unfold {
+      from { opacity: 0; transform: translateY(18px) scaleY(0.92); }
+      to { opacity: 1; transform: translateY(0) scaleY(1); }
+    }
+    .letter-salutation {
+      font-family: var(--serif);
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: var(--burgundy);
+      margin-bottom: 1rem;
+    }
+    .letter-body p { margin-bottom: 1.1rem; font-size: 1.02rem; }
+    .letter-sign {
+      margin-top: 1.5rem;
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--burgundy);
+      text-align: right;
+    }
+
+    /* ================= LOVELY QUOTES CAROUSEL ================= */
+    .quote-stage {
+      max-width: 840px;
+      margin: 0 auto;
+      background: var(--pearl);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 2.8rem 2.2rem;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+    .quote-mark { font-family: var(--serif); font-size: 4rem; line-height: 0.7; color: var(--gold-soft); margin-bottom: 0.7rem; }
+    .quote-text {
+      font-family: var(--serif);
+      font-size: clamp(1.42rem, 3vw, 2.02rem);
+      font-style: italic;
+      color: var(--burgundy);
+      line-height: 1.45;
+      min-height: 108px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.32s ease, transform 0.32s ease;
+    }
+    .quote-text.switching { opacity: 0; transform: translateY(8px); }
+    .quote-tag {
+      margin-top: 0.9rem;
+      font-size: 0.82rem;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--sage);
+      font-weight: 600;
+    }
+    .quote-controls { margin-top: 1.7rem; display: flex; align-items: center; justify-content: center; gap: 0.85rem; flex-wrap: wrap; }
+    .quote-dots { display: flex; gap: 0.45rem; align-items: center; }
+    .q-dot {
+      width: 9px; height: 9px; border-radius: 50%; border: none;
+      background: rgba(181, 139, 71, 0.32); cursor: pointer; transition: all 0.25s ease;
+    }
+    .q-dot.active { width: 24px; border-radius: 999px; background: var(--burgundy); }
+
+    /* ================= 3D FLIP KEEPSAKE CARDS (MINI ANIMATIONS) ================= */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+    .flip-card {
+      perspective: 1000px;
+      height: 230px;
+      cursor: pointer;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 24px;
+      padding: 1.7rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .flip-front { background: var(--pearl); }
+    .flip-back {
+      background: linear-gradient(145deg, #6A2C37, #4A1C24);
+      color: #FFFDF9;
+      transform: rotateY(180deg);
+    }
+    .flip-icon {
+      width: 52px; height: 52px; border-radius: 16px;
+      background: #F6EDE0; border: 1px solid var(--gold-soft);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 0.9rem;
+      transition: transform 0.3s ease;
+    }
+    .flip-card:hover .flip-icon { transform: scale(1.1) rotate(6deg); }
+    .flip-title { font-family: var(--serif); font-size: 1.48rem; font-weight: 600; color: var(--burgundy); margin-bottom: 0.35rem; }
+    .flip-hint { font-size: 0.8rem; color: var(--gold); font-weight: 600; letter-spacing: 0.6px; }
+    .flip-back-quote { font-family: var(--serif); font-style: italic; font-size: 1.25rem; line-height: 1.45; }
+
+    /* ================= WISHES & CELEBRATION BOARD ================= */
+    .wishes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+    .wish-card {
+      background: var(--pearl);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 1.6rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease;
+    }
+    .wish-card:hover { transform: translateY(-3px); }
+    .wish-quote { font-family: var(--serif); font-size: 1.2rem; font-style: italic; margin-bottom: 0.75rem; }
+    .wish-author { font-size: 0.82rem; font-weight: 600; color: var(--burgundy); }
+
+    .add-wish-box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--pearl);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 1.8rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .form-row { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .input-field {
+      flex: 1;
+      min-width: 200px;
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(181, 139, 71, 0.35);
+      background: #FFFDF9;
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      color: var(--ink);
+      outline: none;
+    }
+    .input-field:focus { border-color: var(--burgundy); }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 3rem 1.5rem 3.4rem;
+      border-top: 1px solid var(--border);
+      background: rgba(242, 234, 223, 0.45);
+    }
+    .footer-names { font-family: var(--serif); font-size: 1.75rem; font-weight: 600; color: var(--burgundy); margin-bottom: 0.3rem; }
+    .footer-note { font-size: 0.88rem; color: var(--muted); }
+
+    /* Toast Notification */
+    #toastBanner {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--burgundy-deep);
+      color: #FFFDF9;
+      padding: 0.8rem 1.4rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      z-index: 900;
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    #toastBanner.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <canvas id="ambientCanvas"></canvas>
+  <div id="toastBanner"></div>
+
+  <!-- ================= PIN CODE GATE (2111) ================= -->
+  <div id="pinGate" role="dialog" aria-modal="true" aria-label="Anniversary Passcode">
+    <div class="pin-card">
+      <div class="pin-crest">M &amp; M</div>
+      <div class="pin-kicker">Private Anniversary Keepsake</div>
+      <h1 class="pin-title">Mousomi Mitra &amp; Mintu Mitra</h1>
+      <p class="pin-sub">Enter the 4-digit passcode to open your celebration.</p>
+
+      <div class="pin-slots" id="pinSlots">
+        <div class="pin-slot" id="slot0"></div>
+        <div class="pin-slot" id="slot1"></div>
+        <div class="pin-slot" id="slot2"></div>
+        <div class="pin-slot" id="slot3"></div>
+      </div>
+
+      <div class="pin-msg" id="pinMsg"></div>
+
+      <div class="keypad">
+        <button class="key-btn" data-key="1">1</button>
+        <button class="key-btn" data-key="2">2</button>
+        <button class="key-btn" data-key="3">3</button>
+        <button class="key-btn" data-key="4">4</button>
+        <button class="key-btn" data-key="5">5</button>
+        <button class="key-btn" data-key="6">6</button>
+        <button class="key-btn" data-key="7">7</button>
+        <button class="key-btn" data-key="8">8</button>
+        <button class="key-btn" data-key="9">9</button>
+        <button class="key-btn util" id="clearPinBtn">Clear</button>
+        <button class="key-btn" data-key="0">0</button>
+        <button class="key-btn util" id="backPinBtn" aria-label="Backspace">&#9003;</button>
+      </div>
+
+      <p class="pin-note">Tap the keypad or type using your keyboard</p>
+    </div>
+  </div>
+
+  <!-- ================= MAIN EXPERIENCE ================= -->
+  <div id="mainContent">
+
+    <nav class="navbar">
+      <div class="nav-inner">
+        <div class="nav-brand">
+          <span>&#10022;</span>
+          <span>Mousomi &amp; Mintu</span>
+        </div>
+
+        <div class="nav-links">
+          <a href="#letter" class="sound-link">Love Letter</a>
+          <a href="#quotes" class="sound-link">Quotes</a>
+          <a href="#keepsakes" class="sound-link">Keepsakes</a>
+          <a href="#wishes" class="sound-link">Blessings</a>
+        </div>
+
+        <div class="nav-controls">
+          <button class="ctrl-pill active" id="melodyBtn" title="Toggle Couple Melody">
+            <span>&#9835;</span> <span id="melodyLabel">Melody: On</span>
+          </button>
+          <button class="ctrl-pill active" id="sfxBtn" title="Toggle Click Sounds">
+            <span>&#128266;</span> <span id="sfxLabel">Clicks: On</span>
+          </button>
+          <button class="ctrl-pill" id="fontBtn" title="Toggle Larger Print">
+            <span>A+</span> <span>Large Print</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero container">
+      <div class="hero-card reveal">
+        <svg class="rings-svg" viewBox="0 0 120 70" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="45" cy="35" r="24" stroke="#B58B47" stroke-width="3.2" />
+          <circle cx="75" cy="35" r="24" stroke="#6A2C37" stroke-width="3.2" />
+          <path d="M60 17C63 22 63 48 60 53" stroke="#DFC392" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+
+        <div class="hero-badge">Celebrating Timeless Companionship</div>
+
+        <h1 class="hero-names">
+          Mousomi Mitra <span class="amp">&amp;</span> Mintu Mitra
+        </h1>
+
+        <p class="hero-quote">
+          &ldquo;To grow old together is not the passing of years, but the quiet perfection of a love that chose kindness every single morning.&rdquo;
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn-primary" id="showerBtn">
+            <span>&#10024;</span> Shower Golden Blessings
+          </button>
+          <button class="btn-secondary" id="toLetterBtn">
+            <span>&#9993;</span> Read Anniversary Letter
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Wax-Seal Letter -->
+    <section id="letter" class="container reveal">
+      <div class="sec-head">
+        <span class="eyebrow">A Heartfelt Tribute</span>
+        <h2 class="sec-title">Sealed With Warmth &amp; Gratitude</h2>
+        <p class="sec-desc">Tap the burgundy wax seal below to unfold your anniversary message.</p>
+      </div>
+
+      <div class="letter-wrap">
+        <div class="envelope-box" id="envelopeBox">
+          <p style="font-family: var(--serif); font-size: 1.35rem; color: var(--burgundy);">
+            For <strong>Mousomi Mitra &amp; Mintu Mitra</strong>
+          </p>
+          <button class="wax-seal-btn" id="waxSealBtn" aria-label="Break Wax Seal">M&amp;M</button>
+          <p style="font-size: 0.88rem; color: var(--muted);">Click the seal to break it open</p>
+        </div>
+
+        <article class="letter-paper" id="letterPaper">
+          <div class="letter-salutation">Dearest Mousomi &amp; Mintu,</div>
+          <div class="letter-body">
+            <p>
+              Happy Anniversary to a couple whose bond is a living example of grace, patience, and enduring affection. Watching the two of you walk through life side by side reminds everyone around you what true companionship truly means.
+            </p>
+            <p>
+              Through changing seasons, quiet cups of morning tea, shared laughter, and unwavering care for one another, you have built far more than a home—you have created a sanctuary of warmth, wisdom, and respect.
+            </p>
+            <p>
+              May the years ahead continue to bless both of you with peaceful mornings, radiant health, gentle evenings, and countless reasons to smile together.
+            </p>
+          </div>
+          <div class="letter-sign">
+            With deepest love &amp; respect,<br>
+            Always celebrating your bond &#10084;
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Lovely Quotes Carousel -->
+    <section id="quotes" class="container reveal">
+      <div class="sec-head">
+        <span class="eyebrow">Words Of Devotion</span>
+        <h2 class="sec-title">Lovely Anniversary Quotes</h2>
+        <p class="sec-desc">Tap through gentle reflections crafted for a lifetime of togetherness.</p>
+      </div>
+
+      <div class="quote-stage">
+        <div class="quote-mark">&ldquo;</div>
+        <div class="quote-text" id="quoteDisplay"></div>
+        <div class="quote-tag" id="quoteTag"></div>
+
+        <div class="quote-controls">
+          <button class="btn-secondary" id="prevQuoteBtn" style="padding: 0.6rem 1.2rem; font-size: 0.85rem;">&#8592; Previous</button>
+          <div class="quote-dots" id="quoteDots"></div>
+          <button class="btn-primary" id="nextQuoteBtn" style="padding: 0.6rem 1.2rem; font-size: 0.85rem;">Next Quote &#8594;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 3D Keepsake Cards -->
+    <section id="keepsakes" class="container reveal">
+      <div class="sec-head">
+        <span class="eyebrow">Interactive Keepsakes</span>
+        <h2 class="sec-title">Pillars Of Your Shared Life</h2>
+        <p class="sec-desc">Tap any card to flip it with a chime and reveal a heartfelt anniversary thought.</p>
+      </div>
+
+      <div class="flip-grid">
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div class="flip-icon">&#9749;</div>
+              <h3 class="flip-title">Morning Tea &amp; Calm</h3>
+              <span class="flip-hint">Tap to reveal &#8635;</span>
+            </div>
+            <div class="flip-face flip-back">
+              <p class="flip-back-quote">&ldquo;Quiet devotion in ordinary mornings speaks louder than a thousand grand promises.&rdquo;</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div class="flip-icon">&#127807;</div>
+              <h3 class="flip-title">Grace &amp; Patience</h3>
+              <span class="flip-hint">Tap to reveal &#8635;</span>
+            </div>
+            <div class="flip-face flip-back">
+              <p class="flip-back-quote">&ldquo;Like deep roots beneath an old tree, your care for each other only grows steadier with time.&rdquo;</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div class="flip-icon">&#128150;</div>
+              <h3 class="flip-title">Heart Of The Family</h3>
+              <span class="flip-hint">Tap to reveal &#8635;</span>
+            </div>
+            <div class="flip-face flip-back">
+              <p class="flip-back-quote">&ldquo;Your warmth, kindness, and steady wisdom remain the comforting anchor for everyone who loves you.&rdquo;</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div class="flip-icon">&#10024;</div>
+              <h3 class="flip-title">Golden Years Ahead</h3>
+              <span class="flip-hint">Tap to reveal &#8635;</span>
+            </div>
+            <div class="flip-face flip-back">
+              <p class="flip-back-quote">&ldquo;May every tomorrow bless Mousomi &amp; Mintu with vibrant health, laughter, and serene peace.&rdquo;</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Family Blessings Board -->
+    <section id="wishes" class="container reveal">
+      <div class="sec-head">
+        <span class="eyebrow">Warm Blessings</span>
+        <h2 class="sec-title">Wishes For Mousomi &amp; Mintu</h2>
+        <p class="sec-desc">Leave a thoughtful note to celebrate the wonderful couple.</p>
+      </div>
+
+      <div class="wishes-grid" id="wishesGrid">
+        <div class="wish-card">
+          <p class="wish-quote">&ldquo;Wishing Mousomi &amp; Mintu a very Happy Anniversary filled with good health, laughter, and peaceful days together.&rdquo;</p>
+          <div class="wish-author">&mdash; With Warmest Regards</div>
+        </div>
+        <div class="wish-card">
+          <p class="wish-quote">&ldquo;Your bond of respect and gentle care is an inspiration to the whole family. May God bless you both abundantly.&rdquo;</p>
+          <div class="wish-author">&mdash; Family &amp; Loved Ones</div>
+        </div>
+        <div class="wish-card">
+          <p class="wish-quote">&ldquo;Here is to many more serene mornings, joyous celebrations, and golden memories side by side.&rdquo;</p>
+          <div class="wish-author">&mdash; Endless Love</div>
+        </div>
+      </div>
+
+      <form class="add-wish-box" id="wishForm">
+        <h3 style="font-family: var(--serif); font-size: 1.45rem; color: var(--burgundy); margin-bottom: 0.9rem;">
+          Add Your Anniversary Blessing
+        </h3>
+        <div class="form-row">
+          <input type="text" id="wishSender" class="input-field" placeholder="Your Name (e.g., With Love, Family)" required />
+        </div>
+        <div class="form-row">
+          <input type="text" id="wishText" class="input-field" placeholder="Write a warm anniversary wish..." required />
+          <button type="submit" class="btn-primary" style="border-radius: 12px;">Send Blessing</button>
+        </div>
+      </form>
+    </section>
+
+    <footer>
+      <div class="footer-names">Mousomi Mitra &amp; Mintu Mitra</div>
+      <p class="footer-note">Crafted with respect, warmth, and celebration &bull; Happy Anniversary</p>
+    </footer>
+
+  </div>
+
+  <script>
+    /* ============================================================
+       1. WEB AUDIO ENGINE (Couple Melody + Satisfying Clicks)
+       ============================================================ */
+    const SoundEngine = (() => {
+      let ctx = null;
+      let sfxEnabled = true;
+      let melodyEnabled = true;
+      let melodyTimer = null;
+      let step = 0;
+
+      // Gentle, serene romantic harp progression
+      const melodyNotes = [
+        349.23, 440.00, 523.25, 659.25, 587.33, 523.25,
+        293.66, 349.23, 440.00, 523.25, 440.00, 392.00,
+        349.23, 440.00, 523.25, 698.46, 659.25, 523.25,
+        261.63, 392.00, 440.00, 523.25, 440.00, 392.00
+      ];
+
+      function init() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          ctx = new AC();
+        }
+        if (ctx.state === 'suspended') ctx.resume();
+      }
+
+      // Crisp, tactile satisfying click sound
+      function playClick(pitch = 680) {
+        if (!sfxEnabled) return;
+        init();
+        const now = ctx.currentTime;
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(pitch, now);
+        osc.frequency.exponentialRampToValueAtTime(pitch * 0.42, now + 0.045);
+
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.055);
+
+        // Crystal tap overtone
+        const tap = ctx.createOscillator();
+        const tGain = ctx.createGain();
+        tap.type = 'sine';
+        tap.frequency.setValueAtTime(pitch * 2.35, now);
+        tGain.gain.setValueAtTime(0.05, now);
+        tGain.gain.exponentialRampToValueAtTime(0.001, now + 0.025);
+        tap.connect(tGain);
+        tGain.connect(ctx.destination);
+        tap.start(now);
+        tap.stop(now + 0.03);
+      }
+
+      function playChime(freq = 587.33, vol = 0.09, dur = 0.9) {
+        if (!sfxEnabled) return;
+        init();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const over = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const oGain = ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        over.type = 'triangle';
+        over.frequency.setValueAtTime(freq * 2, now);
+
+        oGain.gain.setValueAtTime(0.22, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+
+        osc.connect(gain);
+        over.connect(oGain);
+        oGain.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now);
+        over.start(now);
+        osc.stop(now + dur + 0.05);
+        over.stop(now + dur + 0.05);
+      }
+
+      function playError() {
+        if (!sfxEnabled) return;
+        init();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(210, now);
+        osc.frequency.linearRampToValueAtTime(150, now + 0.18);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.24);
+      }
+
+      function playUnlockFanfare() {
+        init();
+        [349.23, 440.00, 523.25, 659.25, 698.46, 880.00].forEach((f, i) => {
+          setTimeout(() => playChime(f, 0.11, 1.5), i * 95);
+        });
+      }
+
+      function startMelody() {
+        if (!melodyEnabled || melodyTimer) return;
+        init();
+        melodyTimer = setInterval(() => {
+          if (!melodyEnabled || !ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(melodyNotes[step % melodyNotes.length], now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.04, now + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0006, now + 2.1);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 2.2);
+          step++;
+        }, 780);
+      }
+
+      function toggleMelody() {
+        melodyEnabled = !melodyEnabled;
+        if (melodyEnabled) startMelody();
+        else { clearInterval(melodyTimer); melodyTimer = null; }
+        return melodyEnabled;
+      }
+
+      function toggleSfx() {
+        sfxEnabled = !sfxEnabled;
+        if (sfxEnabled) playClick(740);
+        return sfxEnabled;
+      }
+
+      return { playClick, playChime, playError, playUnlockFanfare, startMelody, toggleMelody, toggleSfx };
+    })();
+
+    /* ============================================================
+       2. MINI CLICK SPARKLES & TOAST
+       ============================================================ */
+    function spawnSparks(x, y, symbols = ['✦', '♥', '✿']) {
+      for (let i = 0; i < 6; i++) {
+        const s = document.createElement('span');
+        s.className = 'spark';
+        s.textContent = symbols[i % symbols.length];
+        s.style.left = `${x}px`;
+        s.style.top = `${y}px`;
+        s.style.color = i % 2 === 0 ? '#B58B47' : '#6A2C37';
+        const ang = (Math.PI * 2 * i) / 6 + Math.random() * 0.4;
+        const dist = 28 + Math.random() * 34;
+        s.style.setProperty('--tx', `${Math.cos(ang) * dist}px`);
+        s.style.setProperty('--ty', `${Math.sin(ang) * dist - 14}px`);
+        s.style.setProperty('--rot', `${Math.random() * 70 - 35}deg`);
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 860);
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toastBanner');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    /* ============================================================
+       3. PIN GATE LOGIC (PASSCODE: 2111)
+       ============================================================ */
+    const CORRECT_PIN = '2111';
+    let enteredPin = '';
+    let tries = 0;
+    const pinGate = document.getElementById('pinGate');
+    const mainContent = document.getElementById('mainContent');
+    const pinSlots = document.getElementById('pinSlots');
+    const pinMsg = document.getElementById('pinMsg');
+
+    function renderSlots(ok = false) {
+      for (let i = 0; i < 4; i++) {
+        const el = document.getElementById(`slot${i}`);
+        el.classList.remove('filled', 'success');
+        if (i < enteredPin.length) {
+          el.textContent = '•';
+          el.classList.add(ok ? 'success' : 'filled');
+        } else {
+          el.textContent = '';
+        }
+      }
+    }
+
+    function pushDigit(d, e) {
+      if (enteredPin.length >= 4) return;
+      enteredPin += d;
+      SoundEngine.playClick([580, 660, 740, 840][enteredPin.length - 1]);
+      if (e && e.clientX) spawnSparks(e.clientX, e.clientY, ['✦']);
+      renderSlots();
+      pinMsg.textContent = '';
+
+      if (enteredPin.length === 4) {
+        if (enteredPin === CORRECT_PIN) {
+          renderSlots(true);
+          pinMsg.style.color = '#516859';
+          pinMsg.textContent = 'Welcome, Mousomi & Mintu Mitra!';
+          SoundEngine.playUnlockFanfare();
+          burstPetals(42);
+
+          setTimeout(() => {
+            pinGate.classList.add('unlocked');
+            mainContent.classList.add('visible');
+            SoundEngine.startMelody();
+            observeReveals();
+          }, 700);
+        } else {
+          tries++;
+          SoundEngine.playError();
+          pinSlots.classList.add('shake');
+          pinMsg.style.color = '#6A2C37';
+          pinMsg.textContent = tries >= 2
+            ? 'Incorrect passcode. Hint: 2111'
+            : 'Incorrect passcode. Please try again.';
+          setTimeout(() => {
+            pinSlots.classList.remove('shake');
+            enteredPin = '';
+            renderSlots();
+          }, 480);
+        }
+      }
+    }
+
+    document.querySelectorAll('.key-btn[data-key]').forEach(btn => {
+      btn.addEventListener('click', e => pushDigit(btn.dataset.key, e));
+    });
+    document.getElementById('clearPinBtn').addEventListener('click', () => {
+      SoundEngine.playClick(460);
+      enteredPin = '';
+      pinMsg.textContent = '';
+      renderSlots();
+    });
+    document.getElementById('backPinBtn').addEventListener('click', () => {
+      SoundEngine.playClick(500);
+      enteredPin = enteredPin.slice(0, -1);
+      renderSlots();
+    });
+    document.addEventListener('keydown', e => {
+      if (pinGate.classList.contains('unlocked')) return;
+      if (/^[0-9]$/.test(e.key)) pushDigit(e.key);
+      else if (e.key === 'Backspace') {
+        SoundEngine.playClick(500);
+        enteredPin = enteredPin.slice(0, -1);
+        renderSlots();
+      }
+    });
+
+    /* ============================================================
+       4. FLOATING GOLDEN PETALS CANVAS
+       ============================================================ */
+    const canvas = document.getElementById('ambientCanvas');
+    const c2d = canvas.getContext('2d');
+    let petals = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function makePetal(burst = false) {
+      const palette = [
+        'rgba(181, 139, 71, 0.36)',
+        'rgba(223, 195, 146, 0.44)',
+        'rgba(106, 44, 55, 0.22)'
+      ];
+      return {
+        x: Math.random() * canvas.width,
+        y: burst ? Math.random() * canvas.height * 0.4 : Math.random() * canvas.height,
+        r: burst ? 4 + Math.random() * 5 : 2.2 + Math.random() * 3.5,
+        vx: (Math.random() - 0.5) * (burst ? 1.8 : 0.45),
+        vy: burst ? 1.2 + Math.random() * 2.2 : 0.3 + Math.random() * 0.55,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.03,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        burst
+      };
+    }
+
+    for (let i = 0; i < 34; i++) petals.push(makePetal(false));
+    function burstPetals(n = 30) { for (let i = 0; i < n; i++) petals.push(makePetal(true)); }
+
+    function drawPetals() {
+      c2d.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = petals.length - 1; i >= 0; i--) {
+        const p = petals[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+        c2d.save();
+        c2d.translate(p.x, p.y);
+        c2d.rotate(p.rot);
+        c2d.fillStyle = p.color;
+        c2d.beginPath();
+        c2d.ellipse(0, 0, p.r, p.r * 0.6, 0, 0, Math.PI * 2);
+        c2d.fill();
+        c2d.restore();
+        if (p.y > canvas.height + 20) {
+          if (p.burst && petals.length > 34) petals.splice(i, 1);
+          else { p.y = -15; p.x = Math.random() * canvas.width; }
+        }
+      }
+      requestAnimationFrame(drawPetals);
+    }
+    drawPetals();
+
+    /* ============================================================
+       5. CONTROLS, HERO, LETTER & KEEPSAKE CARDS
+       ============================================================ */
+    const melodyBtn = document.getElementById('melodyBtn');
+    melodyBtn.addEventListener('click', e => {
+      SoundEngine.playClick(700);
+      const on = SoundEngine.toggleMelody();
+      melodyBtn.classList.toggle('active', on);
+      document.getElementById('melodyLabel').textContent = on ? 'Melody: On' : 'Melody: Off';
+      spawnSparks(e.clientX, e.clientY, ['♪', '✦']);
+    });
+
+    const sfxBtn = document.getElementById('sfxBtn');
+    sfxBtn.addEventListener('click', e => {
+      const on = SoundEngine.toggleSfx();
+      sfxBtn.classList.toggle('active', on);
+      document.getElementById('sfxLabel').textContent = on ? 'Clicks: On' : 'Clicks: Off';
+      spawnSparks(e.clientX, e.clientY, ['✦']);
+    });
+
+    const fontBtn = document.getElementById('fontBtn');
+    fontBtn.addEventListener('click', e => {
+      SoundEngine.playClick(660);
+      const big = document.body.classList.toggle('large-print');
+      fontBtn.classList.toggle('active', big);
+      showToast(big ? 'Large Print enabled for easy reading' : 'Standard text size restored');
+      spawnSparks(e.clientX, e.clientY, ['✦']);
+    });
+
+    document.querySelectorAll('.sound-link').forEach(a => {
+      a.addEventListener('click', () => SoundEngine.playClick(640));
+    });
+
+    document.getElementById('showerBtn').addEventListener('click', e => {
+      SoundEngine.playUnlockFanfare();
+      burstPetals(45);
+      spawnSparks(e.clientX, e.clientY, ['✨', '♥', '✿']);
+      showToast('Sending golden anniversary blessings to Mousomi & Mintu!');
+    });
+
+    document.getElementById('toLetterBtn').addEventListener('click', e => {
+      SoundEngine.playClick(680);
+      spawnSparks(e.clientX, e.clientY, ['✉', '✦']);
+      document.getElementById('letter').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('waxSealBtn').addEventListener('click', e => {
+      SoundEngine.playChime(523.25, 0.12, 1.1);
+      setTimeout(() => SoundEngine.playChime(659.25, 0.1, 1.2), 110);
+      spawnSparks(e.clientX, e.clientY, ['♥', '✦', '✿']);
+      burstPetals(22);
+      document.getElementById('envelopeBox').style.display = 'none';
+      document.getElementById('letterPaper').classList.add('open');
+    });
+
+    /* 3D Flip Keepsake Cards */
+    const flipPitches = [523.25, 587.33, 659.25, 783.99];
+    document.querySelectorAll('.flip-card').forEach((card, i) => {
+      card.addEventListener('click', e => {
+        SoundEngine.playClick(690);
+        SoundEngine.playChime(flipPitches[i % flipPitches.length], 0.08, 0.85);
+        spawnSparks(e.clientX, e.clientY, ['✦', '♥']);
+        card.classList.toggle('flipped');
+      });
+    });
+
+    /* ============================================================
+       6. LOVELY QUOTES CAROUSEL
+       ============================================================ */
+    const quotes = [
+      { text: "A truly happy marriage is not measured by the absence of storms, but by two hands that never let go through any weather.", tag: "Enduring Devotion" },
+      { text: "To Mousomi & Mintu: May your love continue to feel like a warm evening lamp—gentle, steady, and comforting to all.", tag: "Golden Grace" },
+      { text: "The best years of love are not only the days of youth, but the peaceful decades where two hearts understand each other without speaking.", tag: "Lifelong Companionship" },
+      { text: "Age only adds gold to a bond built on respect, laughter, and quiet kindness every single day.", tag: "Timeless Affection" },
+      { text: "Growing old side by side is life’s rarest blessing—thank you for showing everyone how beautiful forever truly looks.", tag: "With Deepest Respect" }
+    ];
+
+    let qIdx = 0;
+    const qDisplay = document.getElementById('quoteDisplay');
+    const qTag = document.getElementById('quoteTag');
+    const qDots = document.getElementById('quoteDots');
+
+    function renderDots() {
+      qDots.innerHTML = '';
+      quotes.forEach((_, idx) => {
+        const d = document.createElement('button');
+        d.className = `q-dot ${idx === qIdx ? 'active' : ''}`;
+        d.setAttribute('aria-label', `Quote ${idx + 1}`);
+        d.addEventListener('click', e => {
+          SoundEngine.playChime(580 + idx * 45, 0.08, 0.7);
+          spawnSparks(e.clientX, e.clientY, ['✦']);
+          setQuote(idx);
+        });
+        qDots.appendChild(d);
+      });
+    }
+
+    function setQuote(idx) {
+      qIdx = (idx + quotes.length) % quotes.length;
+      qDisplay.classList.add('switching');
+      setTimeout(() => {
+        qDisplay.textContent = quotes[qIdx].text;
+        qTag.textContent = quotes[qIdx].tag;
+        qDisplay.classList.remove('switching');
+        renderDots();
+      }, 220);
+    }
+
+    qDisplay.textContent = quotes[0].text;
+    qTag.textContent = quotes[0].tag;
+    renderDots();
+
+    document.getElementById('prevQuoteBtn').addEventListener('click', e => {
+      SoundEngine.playClick(620);
+      SoundEngine.playChime(587.33, 0.07, 0.7);
+      spawnSparks(e.clientX, e.clientY, ['✦']);
+      setQuote(qIdx - 1);
+    });
+    document.getElementById('nextQuoteBtn').addEventListener('click', e => {
+      SoundEngine.playClick(720);
+      SoundEngine.playChime(698.46, 0.07, 0.7);
+      spawnSparks(e.clientX, e.clientY, ['✦', '♥']);
+      setQuote(qIdx + 1);
+    });
+
+    /* ============================================================
+       7. WISHES FORM & SCROLL REVEAL
+       ============================================================ */
+    document.getElementById('wishForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const sender = document.getElementById('wishSender').value.trim();
+      const text = document.getElementById('wishText').value.trim();
+      if (!sender || !text) return;
+
+      SoundEngine.playChime(659.25, 0.1, 1.0);
+      setTimeout(() => SoundEngine.playChime(880, 0.09, 1.1), 120);
+      burstPetals(18);
+
+      const card = document.createElement('div');
+      card.className = 'wish-card';
+      card.style.animation = 'riseIn 0.5s ease';
+
+      const p = document.createElement('p');
+      p.className = 'wish-quote';
+      p.textContent = `“${text}”`;
+
+      const a = document.createElement('div');
+      a.className = 'wish-author';
+      a.textContent = `— ${sender}`;
+
+      card.appendChild(p);
+      card.appendChild(a);
+      document.getElementById('wishesGrid').prepend(card);
+      document.getElementById('wishForm').reset();
+      showToast('Your warm blessing has been added!');
+    });
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('in-view');
+      });
+    }, { threshold: 0.12 });
+
+    function observeReveals() {
+      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    }
+  </script>
+</body>
+</html>
